@@ -30,12 +30,14 @@ public class DeleteAttendanceTest {
     void deleteAttendance_whenValidId_thenShouldDelete() {
         UUID attendanceId = UUID.randomUUID();
 
+        when(attendanceRepository.existsById(attendanceId)).thenReturn(true);
         doNothing().when(attendanceRepository).deleteById(attendanceId);
 
         assertDoesNotThrow(() -> {
             attendanceService.deleteAttendance(attendanceId);
         });
 
+        verify(attendanceRepository, times(1)).existsById(attendanceId);
         verify(attendanceRepository, times(1)).deleteById(attendanceId);
     }
 
